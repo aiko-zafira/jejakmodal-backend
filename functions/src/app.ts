@@ -266,6 +266,224 @@ router.get("/health", (_req: Request, res: Response) => {
   });
 });
 
+interface LandingScoreFactor {
+  key: keyof ReadinessScore["breakdown"];
+  label: string;
+  score: number;
+  maxScore: number;
+}
+
+interface LandingScorePreview {
+  totalScore: number;
+  categoryLabel: ReadinessScore["categoryLabel"];
+  isLiveDemoSnapshot: boolean;
+  targetPlafond: number | null;
+  targetTenorMonths: number | null;
+  factors: LandingScoreFactor[];
+}
+
+const SCORE_FACTOR_META: Array<{
+  key: keyof ReadinessScore["breakdown"];
+  label: string;
+  maxScore: number;
+  fallbackScore: number;
+}> = [
+  { key: "stability", label: "Stabilitas Omzet", maxScore: 20, fallbackScore: 14 },
+  { key: "trend", label: "Tren Usaha", maxScore: 15, fallbackScore: 10 },
+  { key: "digitalTrail", label: "Jejak Digital", maxScore: 15, fallbackScore: 4 },
+  { key: "separation", label: "Pemisahan Keuangan", maxScore: 15, fallbackScore: 0 },
+  { key: "legality", label: "Kelengkapan Legal", maxScore: 15, fallbackScore: 10 },
+  { key: "repayment", label: "Kemampuan Bayar", maxScore: 20, fallbackScore: 20 },
+];
+
+const LANDING_STATIC_CONTENT = {
+  brandName: "JejakModal",
+  tagline: "Rapikan catatan usaha. Pahami kesiapan modal.",
+  hero: {
+    subtitle:
+      "Unggah foto nota, chat pesanan WhatsApp, dan mutasi QRIS. Agen AI merapikannya otomatis menjadi buku kas—kamu tetap memegang kendali persetujuan sebelum skor dan berkas KUR dihitung.",
+    primaryCtaLabel: "Masuk / Coba Demo",
+    secondaryCtaLabel: "Mulai Sekarang",
+    stallSignText: "JejakModal",
+    floatingBadges: [
+      "Agen AI mengekstrak & menandai data ganda",
+      "Kendali penuh pemilik usaha (human-in-the-loop)",
+    ],
+  },
+  problems: [
+    {
+      title: "Catatan masih terpisah",
+      description:
+        "Nota belanja, chat pesanan WA, dan mutasi QRIS tersebar sehingga omzet sulit dibuktikan saat butuh modal.",
+    },
+    {
+      title: "Bukti transaksi tercecer",
+      description:
+        "Transaksi yang sama sering tercatat dua kali dari sumber berbeda dan rawan salah hitung bila direkap manual.",
+    },
+    {
+      title: "Sulit membaca kondisi usaha",
+      description:
+        "Tanpa laporan laba bersih dan simulasi cicilan, pemilik usaha tidak tahu kapan siap mengajukan KUR.",
+    },
+  ],
+  pillars: [
+    {
+      step: 1,
+      title: "Kumpulkan",
+      description: "Masukkan foto nota, ekspor chat WA (.txt), dan mutasi QRIS dalam satu tempat.",
+    },
+    {
+      step: 2,
+      title: "Rapikan",
+      description:
+        "Agen AI mengekstrak transaksi ke server dan menahan data ganda atau meragukan untuk kamu setujui.",
+    },
+    {
+      step: 3,
+      title: "Pahami",
+      description:
+        "Lihat buku kas, 6 komponen Skor Kesiapan, serta simulasi cicilan KUR yang aman sebelum ke bank.",
+    },
+  ],
+  steps: [
+    {
+      step: 1,
+      title: "Kumpulkan bukti",
+      description: "Unggah foto nota, file chat WA (.txt), atau mutasi QRIS/rekening.",
+    },
+    {
+      step: 2,
+      title: "Tinjau hasil AI",
+      description:
+        "Agen AI memanggil API pencatatan; transaksi ganda atau confidence rendah otomatis ditahan sebagai draft untuk kamu cek.",
+    },
+    {
+      step: 3,
+      title: "Lihat laporan & skor",
+      description:
+        "Pantau omzet bulanan, laba bersih, dan rincian 6 komponen Skor Kesiapan secara transparan.",
+    },
+    {
+      step: 4,
+      title: "Simulasi & berkas KUR",
+      description:
+        "Hitung cicilan aman (batas 30% laba bersih) untuk KUR Super Mikro/Mikro serta siapkan checklist dokumen.",
+    },
+  ],
+  featuredHighlight: {
+    title: "Input Bukti Transaksi",
+    description:
+      "Ekstraksi AI terhubung langsung ke API pencatatan dan deteksi duplikat. Setiap data meragukan wajib melewati persetujuanmu dulu.",
+  },
+  highlights: [
+    {
+      title: "Data tetap milikmu",
+      description: "Data usaha terpisah per akun dan dapat dihapus seluruhnya kapan saja.",
+    },
+    {
+      title: "Skor bisa dijelaskan",
+      description: "Semua angka dihitung rumus terbuka di kode, bukan dikarang AI.",
+    },
+    {
+      title: "Kendali sebelum simpan",
+      description: "Transaksi ganda atau buram selalu ditahan sebagai draft untuk dicek ulang.",
+    },
+    {
+      title: "Bisa dibawa ke mana saja",
+      description: "Ringkasan usaha dan simulasi KUR dapat disiapkan untuk BRI, BNI, atau Mandiri.",
+    },
+  ],
+  faqs: [
+    {
+      question: "Apakah JejakModal sama dengan skor kredit resmi atau pinjol?",
+      answer:
+        "Bukan. JejakModal menghitung Skor Kesiapan sebagai alat bantu persiapan usaha—penilaian kredit resmi tetap menjadi wewenang bank dan lembaga berizin OJK, serta tidak menjamin pengajuan lolos.",
+    },
+    {
+      question: "Bagaimana peran AI dan apakah datanya aman dari salah baca?",
+      answer:
+        "Agen AI membantu membaca nota, chat WA, dan mutasi QRIS lalu memanggil API pencatatan. Transaksi yang terindikasi ganda atau berkeyakinan rendah otomatis ditahan sebagai draft sampai kamu setujui.",
+    },
+    {
+      question: "Apakah bisa langsung mencoba tanpa memasukkan data pribadi?",
+      answer:
+        "Ya. Kamu bisa masuk memakai akun demo Bu Rina yang berisi data usaha sintetis 6 bulan untuk mencoba grafik omzet, review draft, skor 6 komponen, hingga simulasi KUR.",
+    },
+    {
+      question: "Produk KUR apa saja yang didukung di simulasi cicilan?",
+      answer:
+        "Simulasi mendukung KUR Super Mikro (plafon hingga Rp10 juta, bunga 3%/tahun) dan KUR Mikro (di atas Rp10 juta–Rp100 juta, bunga 6%/tahun) untuk BRI, BNI, dan Bank Mandiri.",
+    },
+    {
+      question: "Apakah data usaha saya bisa dihapus kapan saja?",
+      answer:
+        "Bisa. Setiap akun terpisah per pengguna dan tersedia endpoint penghapusan seluruh data (profil, transaksi, rekap bulanan, dan riwayat skor) kapan saja.",
+    },
+  ],
+  disclaimer:
+    "Skor Kesiapan adalah alat bantu persiapan modal usaha, bukan skor kredit resmi dan tidak menjamin persetujuan bank.",
+};
+
+router.get("/public/landing", async (_req: Request, res: Response) => {
+  const scorePreview: LandingScorePreview = {
+    totalScore: 58,
+    categoryLabel: "Perlu Perbaikan",
+    isLiveDemoSnapshot: false,
+    targetPlafond: 15_000_000,
+    targetTenorMonths: 24,
+    factors: SCORE_FACTOR_META.map((meta) => ({
+      key: meta.key,
+      label: meta.label,
+      score: meta.fallbackScore,
+      maxScore: meta.maxScore,
+    })),
+  };
+
+  const demoUid = process.env.DEMO_UID?.trim();
+  if (demoUid) {
+    try {
+      const scoreSnap = await db
+        .collection("users")
+        .doc(demoUid)
+        .collection("readiness_scores")
+        .doc("latest")
+        .get();
+
+      if (scoreSnap.exists) {
+        const liveScore = scoreSnap.data() as ReadinessScore;
+        scorePreview.totalScore = liveScore.totalScore;
+        scorePreview.categoryLabel = liveScore.categoryLabel;
+        scorePreview.isLiveDemoSnapshot = true;
+        scorePreview.targetPlafond = liveScore.loanTarget?.targetPlafond ?? null;
+        scorePreview.targetTenorMonths =
+          liveScore.loanTarget?.targetTenorMonths ?? null;
+        scorePreview.factors = SCORE_FACTOR_META.map((meta) => ({
+          key: meta.key,
+          label: meta.label,
+          score: liveScore.breakdown[meta.key] ?? 0,
+          maxScore: meta.maxScore,
+        }));
+      }
+    } catch (err) {
+      console.warn("Gagal membaca DEMO_UID untuk landing preview:", err);
+    }
+  }
+
+  res.setHeader("Cache-Control", "public, max-age=60, s-maxage=300");
+  res.json({
+    ...LANDING_STATIC_CONTENT,
+    scorePreview,
+    endpoints: {
+      health: "/health",
+      dashboard: "/getDashboardSummary",
+      simulateKur: "/simulateKur",
+      deleteAccountData: "/deleteAccountData",
+    },
+    updatedAt: new Date().toISOString(),
+  });
+});
+
 router.post("/saveUserProfile", requireAuth, async (req: Request, res: Response) => {
   try {
     const uid = String(res.locals.uid);
