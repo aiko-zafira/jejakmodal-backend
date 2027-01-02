@@ -301,128 +301,132 @@ const LANDING_STATIC_CONTENT = {
   tagline: "Rapikan catatan usaha. Pahami kesiapan modal.",
   hero: {
     subtitle:
-      "Unggah foto nota, chat pesanan WhatsApp, dan mutasi QRIS. Agen AI merapikannya otomatis menjadi buku kas—kamu tetap memegang kendali persetujuan sebelum skor dan berkas KUR dihitung.",
-    primaryCtaLabel: "Masuk / Coba Demo",
+      "Bantu pelaku UMKM mengumpulkan bukti transaksi dan menyusunnya menjadi catatan keuangan yang lebih terstruktur.",
+    primaryCtaLabel: "Login",
     secondaryCtaLabel: "Mulai Sekarang",
     stallSignText: "JejakModal",
     floatingBadges: [
-      "Agen AI mengekstrak & menandai data ganda",
-      "Kendali penuh pemilik usaha (human-in-the-loop)",
+      "Pencatatan modal lebih tertata",
+      "Pengumpulan bukti transaksi",
     ],
   },
   problems: [
     {
-      title: "Catatan masih terpisah",
+      title: "Catatan usaha belum konsisten",
       description:
-        "Nota belanja, chat pesanan WA, dan mutasi QRIS tersebar sehingga omzet sulit dibuktikan saat butuh modal.",
+        "Aktivitas usaha terus berjalan, namun pencatatan keuangan belum dilakukan secara rutin dan tertata.",
     },
     {
-      title: "Bukti transaksi tercecer",
+      title: "Bukti transaksi tersebar di berbagai tempat",
       description:
-        "Transaksi yang sama sering tercatat dua kali dari sumber berbeda dan rawan salah hitung bila direkap manual.",
+        "Nota, struk belanja, dan bukti transaksi lainnya tersimpan terpisah sehingga sulit ditelusuri kembali.",
     },
     {
-      title: "Sulit membaca kondisi usaha",
+      title: "Sulit membaca kondisi usaha secara menyeluruh",
       description:
-        "Tanpa laporan laba bersih dan simulasi cicilan, pemilik usaha tidak tahu kapan siap mengajukan KUR.",
+        "Tanpa catatan yang rapi, pemilik usaha kesulitan melihat gambaran kondisi keuangan usahanya.",
     },
   ],
   pillars: [
     {
       step: 1,
       title: "Kumpulkan",
-      description: "Masukkan foto nota, ekspor chat WA (.txt), dan mutasi QRIS dalam satu tempat.",
+      description: "Mengumpulkan bukti transaksi dari berbagai sumber.",
     },
     {
       step: 2,
       title: "Rapikan",
       description:
-        "Agen AI mengekstrak transaksi ke server dan menahan data ganda atau meragukan untuk kamu setujui.",
+        "Mengubah bukti menjadi informasi transaksi dan menyusunnya dalam catatan usaha.",
     },
     {
       step: 3,
       title: "Pahami",
       description:
-        "Lihat buku kas, 6 komponen Skor Kesiapan, serta simulasi cicilan KUR yang aman sebelum ke bank.",
+        "Menampilkan informasi untuk membantu memahami kondisi usaha.",
     },
   ],
   steps: [
     {
       step: 1,
       title: "Kumpulkan bukti",
-      description: "Unggah foto nota, file chat WA (.txt), atau mutasi QRIS/rekening.",
+      description:
+        "Unggah foto nota, file ekspor chat pesanan, atau mutasi pembayaran yang didukung.",
     },
     {
       step: 2,
-      title: "Tinjau hasil AI",
+      title: "Tinjau transaksi",
       description:
-        "Agen AI memanggil API pencatatan; transaksi ganda atau confidence rendah otomatis ditahan sebagai draft untuk kamu cek.",
+        "Periksa hasil pembacaan data. Edit atau konfirmasi informasi yang belum tepat.",
     },
     {
       step: 3,
-      title: "Lihat laporan & skor",
+      title: "Lihat laporan",
       description:
-        "Pantau omzet bulanan, laba bersih, dan rincian 6 komponen Skor Kesiapan secara transparan.",
+        "Pantau ringkasan keuangan dan perkembangan omzet berdasarkan transaksi terkonfirmasi.",
     },
     {
       step: 4,
-      title: "Simulasi & berkas KUR",
+      title: "Pahami kesiapan",
       description:
-        "Hitung cicilan aman (batas 30% laba bersih) untuk KUR Super Mikro/Mikro serta siapkan checklist dokumen.",
+        "Pelajari indikator kesiapan modal dan rekomendasi perbaikan yang relevan.",
     },
   ],
   featuredHighlight: {
-    title: "Input Bukti Transaksi",
+    title: "Pengumpulan Bukti Transaksi",
     description:
-      "Ekstraksi AI terhubung langsung ke API pencatatan dan deteksi duplikat. Setiap data meragukan wajib melewati persetujuanmu dulu.",
+      "Kumpulkan berbagai bukti transaksi usaha dalam satu tempat agar lebih mudah dikelola dan ditelusuri.",
   },
   highlights: [
     {
-      title: "Data tetap milikmu",
-      description: "Data usaha terpisah per akun dan dapat dihapus seluruhnya kapan saja.",
+      title: "Tinjau sebelum digunakan",
+      description: "Memastikan informasi yang dimasukkan telah diperiksa.",
     },
     {
-      title: "Skor bisa dijelaskan",
-      description: "Semua angka dihitung rumus terbuka di kode, bukan dikarang AI.",
+      title: "Jejak sumber lebih jelas",
+      description:
+        "Catatan transaksi memiliki sumber bukti yang dapat ditelusuri.",
     },
     {
-      title: "Kendali sebelum simpan",
-      description: "Transaksi ganda atau buram selalu ditahan sebagai draft untuk dicek ulang.",
+      title: "Persetujuan sebelum digunakan",
+      description:
+        "Data atau dokumen ditinjau terlebih dahulu sebelum diproses.",
     },
     {
-      title: "Bisa dibawa ke mana saja",
-      description: "Ringkasan usaha dan simulasi KUR dapat disiapkan untuk BRI, BNI, atau Mandiri.",
+      title: "Transparansi keterbatasan",
+      description:
+        "Menjelaskan data yang belum cukup untuk mendukung penilaian.",
     },
   ],
   faqs: [
     {
-      question: "Apakah JejakModal sama dengan skor kredit resmi atau pinjol?",
+      question: "Apakah JejakModal merupakan aplikasi pinjaman?",
       answer:
-        "Bukan. JejakModal menghitung Skor Kesiapan sebagai alat bantu persiapan usaha—penilaian kredit resmi tetap menjadi wewenang bank dan lembaga berizin OJK, serta tidak menjamin pengajuan lolos.",
+        "Bukan. JejakModal adalah platform pencatatan dan evaluasi kesiapan modal untuk membantu pelaku UMKM merapikan catatan usaha.",
     },
     {
-      question: "Bagaimana peran AI dan apakah datanya aman dari salah baca?",
+      question: "Apakah semua transaksi langsung tercatat otomatis?",
       answer:
-        "Agen AI membantu membaca nota, chat WA, dan mutasi QRIS lalu memanggil API pencatatan. Transaksi yang terindikasi ganda atau berkeyakinan rendah otomatis ditahan sebagai draft sampai kamu setujui.",
+        "Tidak langsung tanpa pemeriksaan. Hasil pembacaan bukti transaksi tetap perlu kamu tinjau, edit bila belum tepat, atau konfirmasi sebelum digunakan.",
     },
     {
-      question: "Apakah bisa langsung mencoba tanpa memasukkan data pribadi?",
+      question: "Apakah Skor Kesiapan Modal menjamin pengajuan KUR disetujui?",
       answer:
-        "Ya. Kamu bisa masuk memakai akun demo Bu Rina yang berisi data usaha sintetis 6 bulan untuk mencoba grafik omzet, review draft, skor 6 komponen, hingga simulasi KUR.",
+        "Tidak. Skor Kesiapan Modal memberikan gambaran kondisi usaha dan aspek yang perlu disiapkan, bukan skor kredit resmi atau jaminan persetujuan bank.",
     },
     {
-      question: "Produk KUR apa saja yang didukung di simulasi cicilan?",
+      question: "Apakah saya bisa mengoreksi data transaksi?",
       answer:
-        "Simulasi mendukung KUR Super Mikro (plafon hingga Rp10 juta, bunga 3%/tahun) dan KUR Mikro (di atas Rp10 juta–Rp100 juta, bunga 6%/tahun) untuk BRI, BNI, dan Bank Mandiri.",
+        "Ya. Kamu dapat memeriksa hasil pembacaan data serta mengedit atau mengonfirmasi informasi transaksi yang belum tepat.",
     },
     {
-      question: "Apakah data usaha saya bisa dihapus kapan saja?",
+      question: "Data apa saja yang bisa digunakan?",
       answer:
-        "Bisa. Setiap akun terpisah per pengguna dan tersedia endpoint penghapusan seluruh data (profil, transaksi, rekap bulanan, dan riwayat skor) kapan saja.",
+        "Kamu dapat menggunakan foto nota, file ekspor chat pesanan, atau mutasi pembayaran yang didukung oleh JejakModal.",
     },
   ],
   disclaimer:
-    "Skor Kesiapan adalah alat bantu persiapan modal usaha, bukan skor kredit resmi dan tidak menjamin persetujuan bank.",
+    "Skor Kesiapan Modal adalah alat bantu persiapan berdasarkan informasi usaha yang tersedia, bukan skor kredit resmi dan tidak menjamin pengajuan KUR disetujui.",
 };
 
 router.get("/public/landing", async (_req: Request, res: Response) => {
