@@ -238,3 +238,62 @@ Output ekstraksi Gemini (nota, chat WA, mutasi QRIS) dikirim lewat **`POST /addT
 - **`GET /getDashboardSummary`**: response kini menyertakan `scoreHistory` (array snapshot bulanan `readiness_scores/{YYYY-MM}`, urut lama ke baru, maks 12 bulan) untuk grafik progres skor.
 - **`POST /simulateKur`**: menerima flag opsional `saveAsTarget: true` untuk menyimpan plafon & tenor ke profil user sekaligus mengembalikan `latestScore` terbaru (`loanTarget` berisi `{ targetPlafond, targetTenorMonths, source }` atau `null` jika belum diisi).
 - **`POST /deleteAccountData`** *(Endpoint ke-8)*: menghapus seluruh data user di Firestore (`profile`, `transactions`, `monthly_summaries`, `readiness_scores`). Kirim `{ "deleteAuthUser": true }` jika ingin sekaligus menghapus akun Firebase Auth.
+
+---
+
+## Pembaruan Landing Page API (2 Jan 2027)
+
+- **`GET /public/landing`** *(Publik / Tanpa Login — Endpoint ke-9)*
+  - Juga tersedia di `/api/public/landing`.
+  - Header respons: `Cache-Control: public, max-age=60, s-maxage=300`.
+  - Seluruh teks statis sudah diselaraskan dengan 9 bagian desain Figma landing page.
+  - **Catatan integrasi untuk Frontend (Fawwaz):**
+    - Pastikan environment variable `NEXT_PUBLIC_API_BASE_URL` di frontend diisi `https://jejakmodal-backend-wq7h-alpha.vercel.app`.
+    - `steps` berisi **4 item berurutan** (`1. Kumpulkan bukti`, `2. Tinjau transaksi`, `3. Lihat laporan`, `4. Pahami kesiapan`) — siapkan interaksi geser/slider agar kartu ke-4 dapat dilihat.
+    - `scorePreview.factors` berisi **6 komponen skor asli** dari `scoring.ts` (total maks **100**), bukan 4 batang contoh di mockup:
+      1. `stability` — Stabilitas Omzet (maks 20)
+      2. `trend` — Tren Usaha (maks 15)
+      3. `digitalTrail` — Jejak Digital (maks 15)
+      4. `separation` — Pemisahan Keuangan (maks 15)
+      5. `legality` — Kelengkapan Legal (maks 15)
+      6. `repayment` — Kemampuan Bayar (maks 20)
+    - **Perilaku `DEMO_UID`:** jika variabel `DEMO_UID` di-set di environment Vercel dan dokumen `users/{DEMO_UID}/readiness_scores/latest` tersedia di Firestore, `scorePreview` otomatis menarik skor *live* (`isLiveDemoSnapshot: true`). Jika tidak, API mengirim nilai *fallback* (`totalScore: 58`, `categoryLabel: "Perlu Perbaikan"`, `isLiveDemoSnapshot: false`, `targetPlafond: 15000000`, `targetTenorMonths: 24`).
+  - **Ringkasan struktur JSON:**
+    ```json
+    {
+      "brandName": "JejakModal",
+      "tagline": "Rapikan catatan usaha. Pahami kesiapan modal.",
+      "hero": {
+        "subtitle": "...",
+        "primaryCtaLabel": "Login",
+        "secondaryCtaLabel": "Mulai Sekarang",
+        "stallSignText": "JejakModal",
+        "floatingBadges": ["...", "..."]
+      },
+      "problems": [{ "title": "...", "description": "..." }],
+      "pillars": [{ "step": 1, "title": "...", "description": "..." }],
+      "steps": [{ "step": 1, "title": "...", "description": "..." }],
+      "featuredHighlight": { "title": "Pengumpulan Bukti Transaksi", "description": "..." },
+      "highlights": [{ "title": "...", "description": "..." }],
+      "faqs": [{ "question": "...", "answer": "..." }],
+      "disclaimer": "...",
+      "scorePreview": {
+        "totalScore": 58,
+        "categoryLabel": "Perlu Perbaikan",
+        "isLiveDemoSnapshot": false,
+        "targetPlafond": 15000000,
+        "targetTenorMonths": 24,
+        "factors": [
+          { "key": "stability", "label": "Stabilitas Omzet", "score": 14, "maxScore": 20 }
+        ]
+      },
+      "endpoints": {
+        "health": "/health",
+        "dashboard": "/getDashboardSummary",
+        "simulateKur": "/simulateKur",
+        "deleteAccountData": "/deleteAccountData"
+      },
+      "updatedAt": "2027-01-02T00:00:00.000Z"
+    }
+    ```
+    *(Catatan jumlah item array: `problems` 3, `pillars` 3, `steps` 4, `highlights` 4, `faqs` 5, `scorePreview.factors` 6.)*
