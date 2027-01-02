@@ -257,8 +257,9 @@ Output ekstraksi Gemini (nota, chat WA, mutasi QRIS) dikirim lewat **`POST /addT
       4. `separation` — Pemisahan Keuangan (maks 15)
       5. `legality` — Kelengkapan Legal (maks 15)
       6. `repayment` — Kemampuan Bayar (maks 20)
-    - **Perilaku `DEMO_UID`:** jika variabel `DEMO_UID` di-set di environment Vercel dan dokumen `users/{DEMO_UID}/readiness_scores/latest` tersedia di Firestore, `scorePreview` otomatis menarik skor *live* (`isLiveDemoSnapshot: true`). Jika tidak, API mengirim nilai *fallback* (`totalScore: 58`, `categoryLabel: "Perlu Perbaikan"`, `isLiveDemoSnapshot: false`, `targetPlafond: 15000000`, `targetTenorMonths: 24`).
-  - **Ringkasan struktur JSON:**
+  - **Perilaku `DEMO_UID`:** jika variabel `DEMO_UID` di-set di environment Vercel dan dokumen `users/{DEMO_UID}/readiness_scores/latest` tersedia di Firestore, `scorePreview` otomatis menarik skor *live* (`isLiveDemoSnapshot: true`). Jika tidak, API mengirim nilai *fallback* (`totalScore: 58`, `categoryLabel: "Perlu Perbaikan"`, `isLiveDemoSnapshot: false`, `targetPlafond: 15000000`, `targetTenorMonths: 24`).
+  - **Status Production (per 2 Jan 2027):** `DEMO_UID` sudah aktif di Vercel Production (akun demo Bu Rina), sehingga respons *live* mengembalikan `isLiveDemoSnapshot: true`.
+  - **Ringkasan struktur JSON (contoh respons *live*):**
     ```json
     {
       "brandName": "JejakModal",
@@ -280,7 +281,7 @@ Output ekstraksi Gemini (nota, chat WA, mutasi QRIS) dikirim lewat **`POST /addT
       "scorePreview": {
         "totalScore": 58,
         "categoryLabel": "Perlu Perbaikan",
-        "isLiveDemoSnapshot": false,
+        "isLiveDemoSnapshot": true,
         "targetPlafond": 15000000,
         "targetTenorMonths": 24,
         "factors": [
@@ -293,7 +294,7 @@ Output ekstraksi Gemini (nota, chat WA, mutasi QRIS) dikirim lewat **`POST /addT
         "simulateKur": "/simulateKur",
         "deleteAccountData": "/deleteAccountData"
       },
-      "updatedAt": "2027-01-02T00:00:00.000Z"
+      "updatedAt": "2027-01-02T07:14:26.377Z"
     }
     ```
     *(Catatan jumlah item array: `problems` 3, `pillars` 3, `steps` 4, `highlights` 4, `faqs` 5, `scorePreview.factors` 6.)*
